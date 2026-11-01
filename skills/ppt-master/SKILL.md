@@ -5,7 +5,7 @@ description: >
   Create editable PPTX, reconstruct visuals, build Brand/Style/Layout/Deck
   workspaces, fill native templates, and enhance decks.
 metadata:
-  version: "6.7.2"
+  version: "6.8.0"
   copyright: "Copyright (c) 2025-2026 Hugo He"
   license: "MIT"
   official_repository: "https://github.com/hugohe3/ppt-master"

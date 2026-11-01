@@ -1,8 +1,8 @@
 # CC Switch Adapter Build Tools
 
 These standard-library tools reproduce the `ccswitch` distribution from the
-complete official PPT Master 6.7.2 checkout at
-`b113d23720260c411ee47b2b05a73615f954deeb`. They do not update the official
+complete official PPT Master 6.8.0 checkout at
+`5e8856be0da8e6bc85c4aa28acc614478f7b7137`. They do not update the official
 source, install a skill, or write CC Switch runtime directories.
 
 The `.3` adapter allowlist also carries the limited discovery and confirmed-task
@@ -42,13 +42,13 @@ Run two builds into fresh directories:
 
 ```powershell
 python tools/ccswitch_adapter/build_distribution.py `
-  --upstream-root C:\path\to\official-v6.7.2 `
+  --upstream-root C:\path\to\official-v6.8.0 `
   --adapter-root C:\path\to\ppt-master-ccswitch `
   --output C:\path\to\build-1 `
   --json-out C:\path\to\evidence\build-1.json
 
 python tools/ccswitch_adapter/build_distribution.py `
-  --upstream-root C:\path\to\official-v6.7.2 `
+  --upstream-root C:\path\to\official-v6.8.0 `
   --adapter-root C:\path\to\ppt-master-ccswitch `
   --output C:\path\to\build-2 `
   --json-out C:\path\to\evidence\build-2.json
@@ -85,3 +85,5 @@ python tools/ccswitch_adapter/verify_distribution.py `
 Only after that gate passes may the immutable tag be created and the default
 `main` branch be fast-forwarded. Candidate deletion, installation, pin state changes, and
 rollback remain release-operator actions outside these build tools.
+
+Source publication, external pin updates, and per-client runtime verification are separate release gates.

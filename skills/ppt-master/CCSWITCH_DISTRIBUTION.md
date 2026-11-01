@@ -1,7 +1,7 @@
 # CC Switch Distribution Adapter
 
-The Fork's default `main` branch uses official PPT Master 6.7.2 at upstream
-commit `b113d23720260c411ee47b2b05a73615f954deeb`. The five loose icon trees
+The Fork's default `main` branch uses official PPT Master 6.8.0 at upstream
+commit `5e8856be0da8e6bc85c4aa28acc614478f7b7137`. The five loose icon trees
 are represented by deterministic stored ZIP shards plus manifests. Runtime
 commands keep the same project-local outputs and quality gates.
 
@@ -39,7 +39,7 @@ manifest itself by raw size and SHA-256. Its own digest and the accepted Fork
 commit belong to the independent local `pptx` pin; the installed skill must not
 self-authorize a changed distribution manifest.
 
-The immutable release label is `v6.7.2-ccswitch.1`. CC Switch follows the
+The immutable release label is `v6.8.0-ccswitch.1`. CC Switch follows the
 fast-forward-only default `main` branch; the tag exists for provenance and rebuild
 comparison. Git LFS is not used.
 
@@ -64,8 +64,10 @@ reproducible build, integrity checks, independent behavioral trials, and runtime
 verification. Source edits alone do not establish those results. The external
 `pptx` release pin records the accepted commit and manifest digest.
 
-## Candidate 6.7.2 local defaults
+## 6.8.0 retained local defaults
 
-This upgrade retains the 6.6.0 Gemini, OpenRouter and fal default model IDs.
+This upgrade retains the accepted 6.7.2 Fork Gemini, OpenRouter and fal default model IDs.
 New model support requires an explicit existing backend/model selection; the
 upgrade does not enable a paid provider or change saved credentials.
+
+Source publication, external pin updates, and per-client runtime verification are separate release gates.
