@@ -1,7 +1,7 @@
 # CC Switch Distribution Adapter
 
-The Fork's default `main` branch uses official PPT Master 6.8.0 at upstream
-commit `5e8856be0da8e6bc85c4aa28acc614478f7b7137`. The five loose icon trees
+The Fork's default `main` branch uses official PPT Master 6.9.0 at upstream
+commit `ce92fb43e4ade9c701f4c869e286f13fce743c72`. The five loose icon trees
 are represented by deterministic stored ZIP shards plus manifests. Runtime
 commands keep the same project-local outputs and quality gates.
 
@@ -39,7 +39,7 @@ manifest itself by raw size and SHA-256. Its own digest and the accepted Fork
 commit belong to the independent local `pptx` pin; the installed skill must not
 self-authorize a changed distribution manifest.
 
-The immutable release label is `v6.8.0-ccswitch.1`. CC Switch follows the
+The immutable release label is `v6.9.0-ccswitch.1`. CC Switch follows the
 fast-forward-only default `main` branch; the tag exists for provenance and rebuild
 comparison. Git LFS is not used.
 
@@ -64,10 +64,23 @@ reproducible build, integrity checks, independent behavioral trials, and runtime
 verification. Source edits alone do not establish those results. The external
 `pptx` release pin records the accepted commit and manifest digest.
 
-## 6.8.0 retained local defaults
+## 6.9.0 retained local defaults
 
-This upgrade retains the accepted 6.7.2 Fork Gemini, OpenRouter and fal default model IDs.
+This upgrade retains the accepted 6.8.0 Fork Gemini, OpenRouter and fal default model IDs.
 New model support requires an explicit existing backend/model selection; the
 upgrade does not enable a paid provider or change saved credentials.
+
+## 6.9.0 local compatibility repair
+
+DOCX body hyperlink destinations encode parentheses before Mammoth writes
+Markdown, matching the upstream table and HTML conversion behavior. This
+preserves link destinations containing unbalanced parentheses under CommonMark.
+The upstream `test_source_resource_links` regression covers body and table
+targets; no network access is needed for this conversion.
+
+Downloaded web-image references use forward slashes in Markdown on Windows,
+while their files keep normal native filesystem paths. The upstream
+`test_source_web_batch` regression verifies distinct title allocations retain
+their correct companion image references.
 
 Source publication, external pin updates, and per-client runtime verification are separate release gates.

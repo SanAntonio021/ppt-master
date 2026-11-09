@@ -48,6 +48,8 @@
     "skills/ppt-master/scripts/image_backends/backend_openrouter.py",
     "skills/ppt-master/scripts/image_gen.py",
     "skills/ppt-master/scripts/prompt_audit_manifest.json",
+    "skills/ppt-master/scripts/source_to_md/doc_to_md.py",
+    "skills/ppt-master/scripts/source_to_md/web_to_md.py",
     "skills/ppt-master/templates/icons/README.md",
     "skills/ppt-master/workflows/generate-pptx.md",
     "tools/ccswitch_adapter/README.md",
