@@ -765,7 +765,7 @@ def _local_pptx_structure_errors(
             binding = (
                 elem.get('data-pptx-binding') or 'carrier'
             ).strip().lower()
-            if binding not in {'carrier', 'proxy'}:
+            if binding not in {'carrier', 'proxy', 'layout-only', 'native-list'}:
                 errors.append(
                     f"{svg_path.name}: placeholder slot {element_id} has unknown "
                     f"binding {binding!r}; use carrier or proxy"
@@ -797,6 +797,8 @@ def _local_pptx_structure_errors(
                     f"{svg_path.name}: placeholder slot {element_id} has nested "
                     f"carrier marker(s): {names}; the carrier must be a direct child"
                 )
+            if binding == 'layout-only' and (placeholder != 'chart' or len(elem)):
+                errors.append(f'{svg_path.name}: invalid empty chart slot {element_id}')
             if binding == 'carrier':
                 if len(visual_children) != 1 or len(direct_carriers) != 1:
                     errors.append(

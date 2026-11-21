@@ -130,7 +130,7 @@ _LOCK_PAGE_RE = re.compile(r"^P(\d+)$")
 PPTX_STRUCTURE_MODES = frozenset({"structured", "preserve", "flat"})
 TEMPLATE_ADHERENCE_MODES = frozenset({"strict", "adaptive"})
 TEMPLATE_REUSE_SCOPES = frozenset({"mirror", "layout", "style"})
-PLACEHOLDER_BINDING_MODES = frozenset({"carrier", "proxy"})
+PLACEHOLDER_BINDING_MODES = frozenset({"carrier", "proxy", "layout-only", "native-list"})
 SOURCE_THEMES_FILENAME = "source_themes.json"
 SOURCE_THEMES_SCHEMA = "ppt-master.source-themes.v1"
 _DML_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
@@ -1842,7 +1842,13 @@ def parse_template_slide(
                             f"{svg_path.name}: {nested_id} uses nested structure "
                             "metadata: " + ", ".join(nested_attrs)
                         )
-            if placeholder_binding == "proxy":
+            if placeholder_binding == "layout-only":
+                if placeholder != "chart" or len(elem) or placeholder_bounds is None:
+                    raise TemplateStructureError(f"{element_id}: empty chart slot requires explicit bounds")
+            elif placeholder_binding == "native-list":
+                if placeholder != "object" or not visual_children or carrier_children:
+                    raise TemplateStructureError(f"{element_id}: invalid native paragraph list")
+            elif placeholder_binding == "proxy":
                 if placeholder != "object":
                     raise TemplateStructureError(
                         f"{svg_path.name}: placeholder {element_id!r} may use proxy "

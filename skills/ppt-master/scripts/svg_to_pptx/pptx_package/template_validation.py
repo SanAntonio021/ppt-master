@@ -481,7 +481,7 @@ def _validate_placeholder_roster(
     is_layout: bool,
 ) -> dict[int, _Placeholder]:
     actual = _read_placeholders(root, context, errors)
-    expected = {binding.effective_idx: binding for binding in bindings}
+    expected = {binding.effective_idx: binding for binding in bindings if is_layout or binding.element.placeholder_binding != "layout-only"}
     if set(actual) != set(expected):
         errors.append(
             f"{context} placeholder idx roster is {sorted(actual)}, "
@@ -1175,7 +1175,7 @@ def validate_pptx_template_package(
                             if is_proxy_placeholder(item)
                             else f"{item.element_id} Placeholder Carrier"
                         )
-                        for item in spec.placeholders
+                        for item in spec.placeholders if item.placeholder_binding != "layout-only"
                     ]
                     expected_carrier_names.extend(
                         "Placeholder Binding "
@@ -1196,6 +1196,11 @@ def validate_pptx_template_package(
                         for binding in bindings
                     }
                     for item in spec.placeholders:
+                        if item.placeholder_binding == "layout-only":
+                            expected_idx = str(bindings_by_element[item.element_id].effective_idx)
+                            if any(ph.get("idx") == expected_idx for ph in slide_root.iter(f"{{{PML_NS}}}ph")):
+                                errors.append(f"Slide {spec.slide_num} unexpectedly fills empty slot {expected_idx}")
+                            continue
                         proxy_binding = is_proxy_placeholder(item)
                         carrier_name = (
                             f"{item.element_id} Proxy Content"

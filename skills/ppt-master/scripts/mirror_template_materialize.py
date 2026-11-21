@@ -95,6 +95,7 @@ from pptx_workspace import (
     conversion_report_path,
     native_structure_path,
 )
+from register_template import KIND_CONFIG, get_library_paths
 
 configure_utf8_stdio()
 
@@ -2448,6 +2449,10 @@ def _slot_wrapper(
     ):
         wrapper.append(_blank_image_carrier(plan))
         return wrapper, extras
+    if plan.semantic_role == "chart" and source is None and not candidates:
+        # A layout can reserve a chart without placing one on this slide.
+        wrapper.set("data-pptx-binding", "layout-only")
+        return wrapper, extras
     if len(candidates) != 1:
         raise MirrorMaterializationError(
             f"Slot {plan.slot_id!r} requires exactly one visible "
@@ -2830,6 +2835,8 @@ def _sanitize_connector_references(root: ET.Element) -> int:
 
 
 def _local_asset_path(value: str, base_dir: Path) -> Path | None:
+    if re.match(r'^[A-Za-z]:/', value) and Path(value).is_absolute():
+        return Path(value).resolve()
     if not value or value.startswith("#"):
         return None
     parsed = urlsplit(value)
@@ -3311,6 +3318,9 @@ def materialize_mirror_template(
             slot_plans=plans_by_layout[str(layout["key"])],
             warnings=warnings,
         )
+        # Retain paragraph ownership for text-only native content placeholders.
+        from mirror_native_list import attach_native_lists
+        attach_native_lists(import_workspace / "sources" / "source.pptx", slide, layout, master, root)
         materialized_roots.append((filename, root))
 
     asset_sources: dict[Path, Path] = {}
@@ -3333,6 +3343,13 @@ def materialize_mirror_template(
         )
         compact_svg_tree(root, compact_native_frames=False)
         compact_svg_style_tree(root)
+        for slot in root:
+            if slot.get("data-pptx-placeholder"):
+                for attr in (*_ROOT_TYPOGRAPHY_ATTRIBUTES, "text-anchor"):
+                    value = slot.attrib.pop(attr, None)
+                    if value is not None:
+                        for child in slot:
+                            child.attrib.setdefault(attr, value)
         # Compaction may hoist a Slide-specific font to the shared SVG root.
         # Localize it again so Master/Layout resources have stable inheritance.
         parents = {child: parent for parent in root.iter() for child in parent}
@@ -3358,6 +3375,8 @@ def materialize_mirror_template(
             raise MirrorMaterializationError(
                 f"Cannot externalize native payloads in {relative_path}: {exc}"
             ) from exc
+        from mirror_native_list import seal_native_lists
+        seal_native_lists(root)
         output_roots.append((relative_path, root))
 
     for icon in sorted(referenced_icons):
@@ -3425,8 +3444,10 @@ def materialize_mirror_template(
     library_root = Path(__file__).resolve().parent.parent / "templates"
     resolved_workspace = template_workspace.resolve()
     library_scope = any(
-        (library_root / directory).resolve() in resolved_workspace.parents
-        for directory in ("brands", "styles", "layouts", "decks")
+        get_library_paths(library_kind, scope, templates_dir=library_root)[0].resolve()
+        in resolved_workspace.parents
+        for library_kind in KIND_CONFIG
+        for scope in ("builtin", "local")
     )
     spec_name = "design_spec.md" if library_scope else f"design_spec.{kind}.TODO.md"
     files.append(MaterializedFile(

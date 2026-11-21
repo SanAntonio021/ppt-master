@@ -44,7 +44,9 @@ from pptx_transitions import (
     NATIVE_TRANSITIONS,
     apply_slide_motion_xml,
     create_transition_xml,
+    merged_mce_bindings,
     normalize_transition_effect_request,
+    parse_xml_with_mce_bindings,
     read_slide_transition_xml,
     serialize_source_xml,
     set_directory_use_timings,
@@ -1327,9 +1329,6 @@ def _replace_roundtrip_motion(
         for carrier in transition_carriers(source_root):
             source_root.remove(carrier)
         if generated_carriers:
-            clone = ET.fromstring(
-                ET.tostring(generated_carriers[0], encoding="utf-8")
-            )
             children = list(source_root)
             insert_at = next(
                 (
@@ -1342,7 +1341,7 @@ def _replace_roundtrip_motion(
                 ),
                 len(children),
             )
-            source_root.insert(insert_at, clone)
+            source_root.insert(insert_at, generated_carriers[0])
     elif transition_changed:
         _replace_roundtrip_transition_advance(source_root, generated_root)
 
@@ -1354,7 +1353,6 @@ def _replace_roundtrip_motion(
             source_root.remove(existing_timing)
         if generated_timing is None:
             return
-        clone = ET.fromstring(ET.tostring(generated_timing, encoding="utf-8"))
         children = list(source_root)
         insert_at = next(
             (
@@ -1364,7 +1362,7 @@ def _replace_roundtrip_motion(
             ),
             len(children),
         )
-        source_root.insert(insert_at, clone)
+        source_root.insert(insert_at, generated_timing)
 
 
 def _replace_roundtrip_transition_advance(
@@ -1697,13 +1695,11 @@ def _apply_roundtrip_slide_overlay(
     """Overlay authored Slide objects onto the exact source slide package part."""
     try:
         source_root = ET.fromstring(source_slide)
-        generated_tree = ET.parse(generated_slide_path)
+        generated_root, generated_bindings = parse_xml_with_mce_bindings(generated_slide_path)
     except ET.ParseError as exc:
         raise TemplateStructureError(
             "Round-trip source or generated slide is not valid XML"
         ) from exc
-    generated_root = generated_tree.getroot()
-
     source_tree = source_root.find(
         f".//{{{PML_NS}}}cSld/{{{PML_NS}}}spTree"
     )
@@ -2021,7 +2017,11 @@ def _apply_roundtrip_slide_overlay(
                 "animations.json explicitly: "
                 + ", ".join(sorted(missing_timing_targets, key=int))
             )
-    serialized_slide = serialize_source_xml(source_root, source_slide)
+    serialized_slide = serialize_source_xml(
+        source_root,
+        source_slide,
+        additional_bindings=merged_mce_bindings(source_root, generated_bindings),
+    )
     if not patch.transition_changed:
         serialized_slide = _preserve_roundtrip_transition_markup(
             serialized_slide,
@@ -4363,7 +4363,37 @@ def _apply_explicit_layout_structure(
                 continue
             if not item.placeholder:
                 continue
+            if item.placeholder_binding == "layout-only":
+                binding = placeholder_bindings[item.element_id]
+                placeholder = _layout_placeholder_shape(ET.Element("empty"), item, binding.assigned_idx, theme_font_spec)
+                _append_shape_to_part(layout_path, placeholder)
+                placeholder_count += 1
+                continue
             proxy_binding = is_proxy_placeholder(item)
+            if item.placeholder_binding == "native-list":
+                from mirror_native_list import read_native_list
+                binding = placeholder_bindings[item.element_id]
+                for state_index, state in enumerate(layout_states):
+                    body, layout_body = read_native_list(state.spec.svg_path, item.element_id)
+                    old = _template_shape_for_item(state, item)
+                    shape = _layout_placeholder_shape(ET.Element("empty"), item, binding.assigned_idx, theme_font_spec)
+                    if state_index == 0:
+                        shape.remove(shape.find(f"{{{PML_NS}}}txBody"))
+                        shape.append(layout_body)
+                        _append_shape_to_part(layout_path, shape)
+                    shape = _layout_placeholder_shape(ET.Element("empty"), item, binding.assigned_idx, theme_font_spec)
+                    shape.remove(shape.find(f"{{{PML_NS}}}txBody"))
+                    shape.append(body)
+                    original_id = _shape_id(old)
+                    next(shape.iter(f"{{{PML_NS}}}cNvPr")).set("id", original_id)
+                    _set_shape_name(shape, f"{item.element_id} Placeholder Carrier")
+                    tree = _slide_sp_tree(state)
+                    position = list(tree).index(old)
+                    tree.remove(old)
+                    tree.insert(position, shape)
+                    state.shapes[original_id] = shape
+                placeholder_count += 1
+                continue
             if proxy_binding:
                 placeholder_shapes = [
                     _template_shape_for_item(state, item)

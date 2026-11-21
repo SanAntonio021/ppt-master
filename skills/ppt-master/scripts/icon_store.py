@@ -311,9 +311,9 @@ class IconStore:
             "distribution": "ccswitch",
             "fork_repository": "https://github.com/SanAntonio021/ppt-master",
             "upstream_repository": "https://github.com/hugohe3/ppt-master",
-            "upstream_version": "6.9.0",
-            "upstream_commit": "ce92fb43e4ade9c701f4c869e286f13fce743c72",
-            "release_tag": "v6.9.0-ccswitch.1",
+            "upstream_version": "6.10.0",
+            "upstream_commit": "d8f704bc8c1552d53a8769b55d1eecd22c782042",
+            "release_tag": "v6.10.0-ccswitch.1",
             "icon_storage": "deterministic-zip-stored-shards",
         }
         if any(provenance.get(key) != value for key, value in required.items()):
