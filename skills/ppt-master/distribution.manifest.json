@@ -8,7 +8,7 @@
     },
     {
       "path": "CCSWITCH_DISTRIBUTION.md",
-      "sha256": "6723fd2b254984bbd02440ed57ac9f6c7c4a6099762e40b2fc615d0f8eed9918",
+      "sha256": "0f759973f3bfc11d69d5d767a72e67df63ca3854b33c3cc7b234381787674e60",
       "size": 4542
     },
     {
@@ -18,7 +18,7 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "270d4d1eb5dc757f57ad6b424a06875e701630eb759ddb927f4c7522283fcd5b",
+      "sha256": "473a0392b6cdde8512558413343b2fc7059f50e19b8c4999283270d9ae5c04b1",
       "size": 10068
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "path": "ccswitch.provenance.json",
-      "sha256": "1de787611ad30f1dee4f374fe35f6f5bbcd4b276894ab8630fc134689b601247",
+      "sha256": "278dc98aaec201f04553927bab57a2388ec840f1e11a347b52c110dbe619f103",
       "size": 379
     },
     {
@@ -963,8 +963,8 @@
     },
     {
       "path": "scripts/confirm_ui/server.py",
-      "sha256": "c6704d712331adca3f0551b320b74b2047a59bbe84ec8d245998102235e06a64",
-      "size": 117702
+      "sha256": "94c9a715d3ec0a0436400b2c5ddbbe3f6e40176ff0a9aedd8b1b33afdc72eb13",
+      "size": 117724
     },
     {
       "path": "scripts/confirm_ui/static/app.js",
@@ -1093,8 +1093,8 @@
     },
     {
       "path": "scripts/docs/confirm_ui.md",
-      "sha256": "eb8fc2ba27d2b4cc1811dcf6779d9f5f39fbce90d7e41e91554b2193fd6450bf",
-      "size": 56747
+      "sha256": "4880dc90924fd59653ab1b6866e1da84b9e01451f2987408eaeb75bda8bf4ec7",
+      "size": 57303
     },
     {
       "path": "scripts/docs/conversion.md",
@@ -1148,8 +1148,8 @@
     },
     {
       "path": "scripts/docs/spec_review.md",
-      "sha256": "3cd5fce343aa95090ff4aaa7f6226c921e2b25becd0495f89f1510536a5fe518",
-      "size": 13871
+      "sha256": "16cfee20fb31881cf475cd5a29574ec92e589c947dd6bf56d957c40883045993",
+      "size": 14379
     },
     {
       "path": "scripts/docs/svg-contract.md",
@@ -1163,8 +1163,8 @@
     },
     {
       "path": "scripts/docs/svg_editor.md",
-      "sha256": "87512283046c93d2183948ec8843db0b11253fa80ebf89724f79690e6aee552a",
-      "size": 7170
+      "sha256": "aa6aa01542a3fecd71b152b821c258104a69d4de0e8c5062fee3bc77ea425c9c",
+      "size": 7657
     },
     {
       "path": "scripts/docs/template-tools.md",
@@ -1233,7 +1233,7 @@
     },
     {
       "path": "scripts/icon_store.py",
-      "sha256": "1a2420151b19357acac100bb8076c8343906a038d03ef8537448cab4d93e24bd",
+      "sha256": "7498c6dced90a00562717558462890d8568891488bdbc1dd66da44c5bc674413",
       "size": 28231
     },
     {
@@ -1348,8 +1348,8 @@
     },
     {
       "path": "scripts/image_search.py",
-      "sha256": "9be57531bfb208d2e184b98e67db3ef3dce5e78aaeca7093bb7d41a1a44158ea",
-      "size": 106557
+      "sha256": "2c6326f931d9d35cd4ead40bf9bf7786c7145a3bb259ba1a20bac1b8ddc4ce97",
+      "size": 106797
     },
     {
       "path": "scripts/image_sources/__init__.py",
@@ -1758,8 +1758,8 @@
     },
     {
       "path": "scripts/project_management/cli.py",
-      "sha256": "2d08a395a67acf8e5d0e2b381c1ddc45a235655d7a6cbf21d9bd7c1a49bdd878",
-      "size": 64626
+      "sha256": "32dc3021d4e3d959add89cfa4af82611c233e2a69463ada0738ca73c717ceda6",
+      "size": 67457
     },
     {
       "path": "scripts/project_management/page_context.py",
@@ -1828,8 +1828,8 @@
     },
     {
       "path": "scripts/server_common.py",
-      "sha256": "34e7e6884c361218e3f2b94711061ce3c2b1f8a16a4421f2310e8b425a6117cd",
-      "size": 11236
+      "sha256": "f801b23a4efd6446f69d6ac75ca416a3d4ba2b5b22272173f9bafb690e817733",
+      "size": 11791
     },
     {
       "path": "scripts/shape_boolean_svg.py",
@@ -1978,8 +1978,8 @@
     },
     {
       "path": "scripts/svg_editor/server.py",
-      "sha256": "c93c4b163f833f560afdd01e9d32430a4b3e71597007b6ff6c8f7150dfed59e6",
-      "size": 64198
+      "sha256": "512bde63d419faee04327f852b99da660b5026a58eb4f7c097e7198fa6acf627",
+      "size": 64364
     },
     {
       "path": "scripts/svg_editor/static/app.js",
@@ -2467,6 +2467,11 @@
       "size": 18506
     },
     {
+      "path": "scripts/tests/test_concurrent_source_import.py",
+      "sha256": "295f91425dccc14735f360c7d68c450e225cd25438b81105c9268e109510fd6e",
+      "size": 12640
+    },
+    {
       "path": "scripts/tests/test_confirm_ui_design_spec_depth.py",
       "sha256": "9a6904930443f51c59cc9873e9209748625fba224e17033de25be276d0e10efc",
       "size": 3262
@@ -2638,8 +2643,8 @@
     },
     {
       "path": "scripts/tests/test_image_search.py",
-      "sha256": "614ace8432bf87be6cacbc5f6e25db16d23e27d2cc5439c37f0d281041f10385",
-      "size": 10994
+      "sha256": "e2eb8c0cf25397482b465c301d32ec0e7193a4759d21871bab67e958900464d1",
+      "size": 12893
     },
     {
       "path": "scripts/tests/test_import_degenerate_sweep.py",
@@ -2840,6 +2845,11 @@
       "path": "scripts/tests/test_roundtrip_text_style_reset.py",
       "sha256": "f356277e7ff45d7f384393ebf82b618b13e411a74cba510945e5b831ba17ce84",
       "size": 10259
+    },
+    {
+      "path": "scripts/tests/test_server_detached.py",
+      "sha256": "114154e477ef062d8cf687ff14c8e2df4cddae738ada98d4ec99c87973e63f34",
+      "size": 5844
     },
     {
       "path": "scripts/tests/test_slice_images.py",
@@ -3048,8 +3058,8 @@
     },
     {
       "path": "scripts/tests/test_web_to_md_security.py",
-      "sha256": "1eccf765d289eb1f273e909a1c9a0a9118fe9ab110b1d34725e1717b7f74d2bd",
-      "size": 26153
+      "sha256": "6add3c00f1320780a2e458a66b7dfffa65c0d257e27f7587bcd90a7e1dd1f2a4",
+      "size": 26171
     },
     {
       "path": "scripts/text_measure.py",
@@ -3688,7 +3698,7 @@
     },
     {
       "path": "templates/icons/icons.manifest.json",
-      "sha256": "fb766758cef844b80268c39d3d29ee735fab9f948aa2e313d9ea80518098a43b",
+      "sha256": "05138321f80c0a725b6354aecfca85a8a995da4576e6de052155503ee5338c92",
       "size": 4377064
     },
     {
@@ -5414,12 +5424,12 @@
   ],
   "schema_version": 1,
   "totals": {
-    "bytes": 46040256,
-    "files": 1082
+    "bytes": 46066022,
+    "files": 1084
   },
   "upstream": {
-    "commit": "d8f704bc8c1552d53a8769b55d1eecd22c782042",
+    "commit": "ecc52633e52b010b42cc74264500d5b8aadf170b",
     "repository": "https://github.com/hugohe3/ppt-master",
-    "version": "6.10.0"
+    "version": "6.10.1"
   }
 }

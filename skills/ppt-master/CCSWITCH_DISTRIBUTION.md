@@ -1,7 +1,7 @@
 # CC Switch Distribution Adapter
 
-The Fork's default `main` branch uses official PPT Master 6.10.0 at upstream
-commit `d8f704bc8c1552d53a8769b55d1eecd22c782042`. The five loose icon trees
+The Fork's default `main` branch uses official PPT Master 6.10.1 at upstream
+commit `ecc52633e52b010b42cc74264500d5b8aadf170b`. The five loose icon trees
 are represented by deterministic stored ZIP shards plus manifests. Runtime
 commands keep the same project-local outputs and quality gates.
 
@@ -39,7 +39,7 @@ manifest itself by raw size and SHA-256. Its own digest and the accepted Fork
 commit belong to the independent local `pptx` pin; the installed skill must not
 self-authorize a changed distribution manifest.
 
-The immutable release label is `v6.10.0-ccswitch.1`. CC Switch follows the
+The immutable release label is `v6.10.1-ccswitch.1`. CC Switch follows the
 fast-forward-only default `main` branch; the tag exists for provenance and rebuild
 comparison. Git LFS is not used.
 

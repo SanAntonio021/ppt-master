@@ -2,7 +2,7 @@
 
 These standard-library tools reproduce the `ccswitch` distribution from the
 complete official PPT Master 6.9.0 checkout at
-`d8f704bc8c1552d53a8769b55d1eecd22c782042`. They do not update the official
+`ecc52633e52b010b42cc74264500d5b8aadf170b`. They do not update the official
 source, install a skill, or write CC Switch runtime directories.
 
 The `.3` adapter allowlist also carries the limited discovery and confirmed-task
@@ -42,13 +42,13 @@ Run two builds into fresh directories:
 
 ```powershell
 python tools/ccswitch_adapter/build_distribution.py `
-  --upstream-root C:\path\to\official-v6.10.0 `
+  --upstream-root C:\path\to\official-v6.10.1 `
   --adapter-root C:\path\to\ppt-master-ccswitch `
   --output C:\path\to\build-1 `
   --json-out C:\path\to\evidence\build-1.json
 
 python tools/ccswitch_adapter/build_distribution.py `
-  --upstream-root C:\path\to\official-v6.10.0 `
+  --upstream-root C:\path\to\official-v6.10.1 `
   --adapter-root C:\path\to\ppt-master-ccswitch `
   --output C:\path\to\build-2 `
   --json-out C:\path\to\evidence\build-2.json
