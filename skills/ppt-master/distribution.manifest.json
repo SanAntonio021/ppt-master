@@ -8,7 +8,7 @@
     },
     {
       "path": "CCSWITCH_DISTRIBUTION.md",
-      "sha256": "0f759973f3bfc11d69d5d767a72e67df63ca3854b33c3cc7b234381787674e60",
+      "sha256": "322f0269f1e50d8e8e040898dca7be5cdada8f5bd664adce0db0751b33111ba9",
       "size": 4542
     },
     {
@@ -18,22 +18,22 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "473a0392b6cdde8512558413343b2fc7059f50e19b8c4999283270d9ae5c04b1",
+      "sha256": "f73fd4e75ab04403e747f5fb55f61a72554a9feb275809dc6c578099a15f1d02",
       "size": 10068
     },
     {
       "path": "SPONSORS.md",
-      "sha256": "bc7bb8a07cf71999c037ef7a5da353c73361429e6811774c2b13ea22f0b180c0",
-      "size": 4498
+      "sha256": "36556221c9dce1cac4ded9f5cef3259632470b25322848af9f2dbb72081524c6",
+      "size": 3951
     },
     {
       "path": "SPONSORS_CN.md",
-      "sha256": "90d3fcb95d16257cb357768cbaaab25aea61f8dce4fef1a6a5a170ad8946b4b5",
-      "size": 4236
+      "sha256": "5d34efcd5fbb9303abcd347af6e21b56da6872bb5409dd051d0cb441273feaf4",
+      "size": 3747
     },
     {
       "path": "ccswitch.provenance.json",
-      "sha256": "278dc98aaec201f04553927bab57a2388ec840f1e11a347b52c110dbe619f103",
+      "sha256": "2e4515eb2e836a4a018e1e0567a93180659587cf89506119b13a0c59d312fe69",
       "size": 379
     },
     {
@@ -698,8 +698,8 @@
     },
     {
       "path": "references/plan-core.md",
-      "sha256": "d0563a29c384bf6c857dc644d28e3f8746e6e557b3de337f4a6933e0d5c778c2",
-      "size": 31869
+      "sha256": "18def74d7650e647d1cc6b6253761f79b922ede40531b6cf2b410c86c36f478b",
+      "size": 31812
     },
     {
       "path": "references/pptx-structure-interface.md",
@@ -1078,8 +1078,8 @@
     },
     {
       "path": "scripts/console_encoding.py",
-      "sha256": "45f47cb8d9b6f462bf0a1726c3b9664b733ec64f823002463dd1670b7541f42e",
-      "size": 3053
+      "sha256": "8dba080b73328ecdc7fbbca1b648337a2fc448764f89b1d4cb44b9e271603498",
+      "size": 3727
     },
     {
       "path": "scripts/docs/advanced-image-motion-smoke.md",
@@ -1103,8 +1103,8 @@
     },
     {
       "path": "scripts/docs/image.md",
-      "sha256": "a42203f7919f55a301d7a895300cd3f15c672de4a208b308a36831a9a8cb20f3",
-      "size": 44761
+      "sha256": "d7af58ef8c2e27ef31ef7eb6bc2d617a8f4dd555e647e49bbd634321f65fce46",
+      "size": 46480
     },
     {
       "path": "scripts/docs/mask-gradient-smoke.md",
@@ -1233,7 +1233,7 @@
     },
     {
       "path": "scripts/icon_store.py",
-      "sha256": "7498c6dced90a00562717558462890d8568891488bdbc1dd66da44c5bc674413",
+      "sha256": "2d6d26c2c3772d7b2d0be887cb134c8f2465380b07c06d72a64623501e9af31d",
       "size": 28231
     },
     {
@@ -1283,8 +1283,8 @@
     },
     {
       "path": "scripts/image_backends/backend_openai.py",
-      "sha256": "9b737ade66b33a42751ef00b7ccd9f0047bf400cd1023030ef0339ebe45152b5",
-      "size": 35644
+      "sha256": "38d2cc3cad4d6d5598617250d1e14a2472095447a79ea47a032097273e7bbe4a",
+      "size": 37799
     },
     {
       "path": "scripts/image_backends/backend_openrouter.py",
@@ -1328,8 +1328,8 @@
     },
     {
       "path": "scripts/image_gen.py",
-      "sha256": "7ea9539fe73dbf0ec0a6f616e127e5365e5a53c09c1374f631fad86f9f0878fb",
-      "size": 57695
+      "sha256": "d3edc15a0674e681038778bdeed3a6ea41c238d8d750b524c4fa7749af3817b5",
+      "size": 68719
     },
     {
       "path": "scripts/image_layers.py",
@@ -1748,8 +1748,8 @@
     },
     {
       "path": "scripts/preset_shape_svg.py",
-      "sha256": "8b11f3d930df86734222546a2d20a4a95bbbd5518be8ce89466a2b49bca84917",
-      "size": 17695
+      "sha256": "5fb0400eda7ad80016aff71cb7ae4cc470081ffdaf9d8deb5f95d6c384492d01",
+      "size": 17735
     },
     {
       "path": "scripts/project_management/__init__.py",
@@ -1838,8 +1838,8 @@
     },
     {
       "path": "scripts/slice_images.py",
-      "sha256": "233aff838bef7c955bb480a0de3b8b95174ad4dcbdce01da31665b15b7984326",
-      "size": 53485
+      "sha256": "cf352a1be51258b59bceef305008e4b17902bb14e0bd6f4e628d1d21d18c0408",
+      "size": 60035
     },
     {
       "path": "scripts/slide_roster.py",
@@ -2263,8 +2263,8 @@
     },
     {
       "path": "scripts/svg_to_pptx/native_objects/table.py",
-      "sha256": "a6d47b7c5cfe9006138920fd46bb5187195e1262698d0076b19ebf6e91f5bcf9",
-      "size": 74202
+      "sha256": "7043f0883f68a4704719c32e35431938728618ba4d958be23363e357bd362838",
+      "size": 75357
     },
     {
       "path": "scripts/svg_to_pptx/native_objects/workbook.py",
@@ -2443,8 +2443,8 @@
     },
     {
       "path": "scripts/tests/test_audit_r3_typography.py",
-      "sha256": "94f6e54767762fbb1c75052554276762a59e17153dfe1ecc59f5244fbd16def6",
-      "size": 19378
+      "sha256": "f0b97c77ec600b06b9370aa8a74c9c690cebd1ea15cef1cf63ba17c622436808",
+      "size": 19761
     },
     {
       "path": "scripts/tests/test_beautify_chart_title_survival.py",
@@ -2618,8 +2618,8 @@
     },
     {
       "path": "scripts/tests/test_image_gen_manifest.py",
-      "sha256": "485716a6e11775d179e6e32445af9219383d281c0468481b22216c8766045af9",
-      "size": 11648
+      "sha256": "976159ed8907d10bf8c92369193bab396a8874a01436563f2f67f3f6527a0448",
+      "size": 26779
     },
     {
       "path": "scripts/tests/test_image_layer_alpha.py",
@@ -2708,8 +2708,8 @@
     },
     {
       "path": "scripts/tests/test_native_chart_table_parity.py",
-      "sha256": "8d74967490c89f7263637cc28f15efcccb12ef3da2178e7f03bffe92b5207cf8",
-      "size": 27716
+      "sha256": "6ab896fb78a8272c852ef5f1cd14f8f4991252be729bd210b436034e7d28b0f5",
+      "size": 32873
     },
     {
       "path": "scripts/tests/test_native_export_guards.py",
@@ -2808,8 +2808,8 @@
     },
     {
       "path": "scripts/tests/test_roundtrip_degenerate_text_frame.py",
-      "sha256": "d0231de929a6cbea6ba8715e814ee4000ce7c78d851a36f2139349f585d5b33c",
-      "size": 7570
+      "sha256": "36225c926aa753be7d5829f85ca74b7c343e41e0fb0fec53112fef43487935ea",
+      "size": 7633
     },
     {
       "path": "scripts/tests/test_roundtrip_group_restore.py",
@@ -2853,8 +2853,8 @@
     },
     {
       "path": "scripts/tests/test_slice_images.py",
-      "sha256": "349cb99b0124b64a325ad21e8cfc3d4055a7c08a51d086d7042ce37a8c47b38e",
-      "size": 24124
+      "sha256": "f7d7a249b8f701c4a85ac8446d63dd1ee6044d1ec48a8065a69a70444a66627a",
+      "size": 28952
     },
     {
       "path": "scripts/tests/test_slice_output_protection.py",
@@ -3033,8 +3033,8 @@
     },
     {
       "path": "scripts/tests/test_text_measure.py",
-      "sha256": "fae3d17fbba98cf23908ab649603d655bda8bc9adf374b881e669a37c5b62fa5",
-      "size": 20039
+      "sha256": "91602493f030415210c098862e318d70d20d69f70344e87565fcf7d1418be7c7",
+      "size": 37510
     },
     {
       "path": "scripts/tests/test_text_overflow_import.py",
@@ -3063,8 +3063,8 @@
     },
     {
       "path": "scripts/text_measure.py",
-      "sha256": "6f1a7ca82ec16da8b6567c10108434d9435b5b714986ed5d391449ac9a58e519",
-      "size": 39486
+      "sha256": "121adbcae8e5620560deb224363a5987701dec0e31314e1321dbfd5c0bead552",
+      "size": 42296
     },
     {
       "path": "scripts/total_md_split.py",
@@ -3698,7 +3698,7 @@
     },
     {
       "path": "templates/icons/icons.manifest.json",
-      "sha256": "05138321f80c0a725b6354aecfca85a8a995da4576e6de052155503ee5338c92",
+      "sha256": "9568230d8c967e96a0397c80ebeaa9dbbf9f5ab1114598d198bbc847bda71244",
       "size": 4377064
     },
     {
@@ -5424,12 +5424,12 @@
   ],
   "schema_version": 1,
   "totals": {
-    "bytes": 46066022,
+    "bytes": 46134089,
     "files": 1084
   },
   "upstream": {
-    "commit": "ecc52633e52b010b42cc74264500d5b8aadf170b",
+    "commit": "f2f03da8f81bea8eec6ab680809fcf106cb20041",
     "repository": "https://github.com/hugohe3/ppt-master",
-    "version": "6.10.1"
+    "version": "6.11.0"
   }
 }

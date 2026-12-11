@@ -1,16 +1,16 @@
 # CC Switch Adapter Build Tools
 
 These standard-library tools reproduce the `ccswitch` distribution from the
-complete official PPT Master 6.9.0 checkout at
-`ecc52633e52b010b42cc74264500d5b8aadf170b`. They do not update the official
+complete official PPT Master 6.11.0 checkout at
+`f2f03da8f81bea8eec6ab680809fcf106cb20041`. They do not update the official
 source, install a skill, or write CC Switch runtime directories.
 
-The `.3` adapter allowlist also carries the limited discovery and confirmed-task
+The adapter allowlist also carries the limited discovery and confirmed-task
 handoff changes documented in `skills/ppt-master/CCSWITCH_DISTRIBUTION.md`.
 Keep these maintained files on the allowlist when rebuilding; copying only the
 icon adapters would silently restore the upstream workflow entry.
-Release `.3` fronts the trigger boundary for truncated host discovery catalogs;
-its strict provenance checks must agree with the runtime icon store.
+The discovery guidance accounts for truncated host catalogs. Strict provenance
+checks must agree with the runtime icon store.
 
 ## Inputs
 
@@ -42,13 +42,13 @@ Run two builds into fresh directories:
 
 ```powershell
 python tools/ccswitch_adapter/build_distribution.py `
-  --upstream-root C:\path\to\official-v6.10.1 `
+  --upstream-root C:\path\to\official-v6.11.0 `
   --adapter-root C:\path\to\ppt-master-ccswitch `
   --output C:\path\to\build-1 `
   --json-out C:\path\to\evidence\build-1.json
 
 python tools/ccswitch_adapter/build_distribution.py `
-  --upstream-root C:\path\to\official-v6.10.1 `
+  --upstream-root C:\path\to\official-v6.11.0 `
   --adapter-root C:\path\to\ppt-master-ccswitch `
   --output C:\path\to\build-2 `
   --json-out C:\path\to\evidence\build-2.json

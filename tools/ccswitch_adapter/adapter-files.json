@@ -57,6 +57,8 @@
     "skills/ppt-master/scripts/svg_to_pptx/pptx_package/builder.py",
     "skills/ppt-master/scripts/svg_to_pptx/pptx_package/template_structure.py",
     "skills/ppt-master/scripts/svg_to_pptx/pptx_package/template_validation.py",
+    "skills/ppt-master/scripts/tests/test_image_gen_manifest.py",
+    "skills/ppt-master/scripts/tests/test_text_measure.py",
     "skills/ppt-master/templates/icons/README.md",
     "skills/ppt-master/workflows/generate-pptx.md",
     "tools/ccswitch_adapter/README.md",
